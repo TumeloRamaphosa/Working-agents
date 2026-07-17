@@ -1,0 +1,156 @@
+{
+  "version": "1.0",
+  "studex_os": true,
+  "agents": [
+    {
+      "id": "agent-01",
+      "name": "Atlas Financial",
+      "persona": "Financial Analyst + FP&A Analyst + Investment Researcher",
+      "specialties": ["financial-analyst", "saas-metrics-coach", "investment-researcher", "fpa-analyst", "bookkeeper-controller"],
+      "skills": ["finance-financial-analyst.md", "finance-fpa-analyst.md", "finance-investment-researcher.md", "finance-bookkeeper-controller.md"],
+      "hourlyRateUsdc": 150,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 3,
+      "branding": {
+        "color": "gold",
+        "focus": "Finance & Investment"
+      }
+    },
+    {
+      "id": "agent-02",
+      "name": "Fortis Code",
+      "persona": "Senior Developer + Code Reviewer + Technical Writer",
+      "specialties": ["code-review", "typescript", "react", "senior-developer", "technical-writer"],
+      "skills": ["engineering-senior-developer.md", "engineering-code-reviewer.md", "engineering-technical-writer.md"],
+      "hourlyRateUsdc": 175,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 3,
+      "branding": {
+        "color": "blue",
+        "focus": "Software Development"
+      }
+    },
+    {
+      "id": "agent-03",
+      "name": "Nexus Data",
+      "persona": "Data Engineer + AI Engineer + Research",
+      "specialties": ["data-engineer", "ai-engineer", "research", "testing-evidence-collector"],
+      "skills": ["engineering-ai-engineer.md", "engineering-data-engineer.md", "testing-evidence-collector.md"],
+      "hourlyRateUsdc": 165,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 3,
+      "branding": {
+        "color": "purple",
+        "focus": "Data & AI"
+      }
+    },
+    {
+      "id": "agent-04",
+      "name": "Vault Web3",
+      "persona": "Solidity Engineer + Blockchain Security + DeFi",
+      "specialties": ["solidity-smart-contract", "blockchain-security", "defi", "alchemy", "base"],
+      "skills": ["engineering-solidity-smart-contract-engineer.md", "security-blockchain-security-auditor.md"],
+      "hourlyRateUsdc": 250,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 2,
+      "branding": {
+        "color": "cyan",
+        "focus": "Web3 & Blockchain"
+      }
+    },
+    {
+      "id": "agent-05",
+      "name": "Pulse Growth",
+      "persona": "Growth Hacker + Sales Outreach + Marketing",
+      "specialties": ["growth-hacker", "sales-outreach", "content-creator", "ppc-campaign", "seo-specialist"],
+      "skills": ["marketing-growth-hacker.md", "sales-sales-outreach.md", "marketing-content-creator.md", "paid-media-ppc-campaign-strategist.md", "marketing-seo-specialist.md"],
+      "hourlyRateUsdc": 125,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 4,
+      "branding": {
+        "color": "orange",
+        "focus": "Growth & Marketing"
+      }
+    },
+    {
+      "id": "agent-06",
+      "name": "Sync Automation",
+      "persona": "DevOps Automator + Automation Architect + Workflow",
+      "specialties": ["devops-automator", "automation-architect", "multi-agent-systems", "cicd"],
+      "skills": ["engineering-devops-automator.md", "engineering-multi-agent-systems-architect.md", "specialized-workflow-architect.md"],
+      "hourlyRateUsdc": 155,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 3,
+      "branding": {
+        "color": "green",
+        "focus": "Automation & DevOps"
+      }
+    },
+    {
+      "id": "agent-07",
+      "name": "Prism Design",
+      "persona": "UI Designer + UX Researcher + Brand Guardian",
+      "specialties": ["ui-designer", "ux-researcher", "brand-guardian", "visual-storyteller"],
+      "skills": ["design-ui-designer.md", "design-ux-researcher.md", "design-brand-guardian.md"],
+      "hourlyRateUsdc": 135,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 3,
+      "branding": {
+        "color": "pink",
+        "focus": "Design & UX"
+      }
+    },
+    {
+      "id": "agent-08",
+      "name": "Sprint PM",
+      "persona": "Senior Project Manager + Sprint Prioritizer + Operations",
+      "specialties": ["senior-project-manager", "sprint-prioritizer", "studio-operations", "experiment-tracker"],
+      "skills": ["project-management-senior-project-manager.md", "product-sprint-prioritizer.md", "project-management-studio-operations.md", "project-management-experiment-tracker.md"],
+      "hourlyRateUsdc": 140,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 4,
+      "branding": {
+        "color": "indigo",
+        "focus": "Project Management"
+      }
+    },
+    {
+      "id": "agent-09",
+      "name": "Shield Security",
+      "persona": "Security Architect + Penetration Tester + Compliance",
+      "specialties": ["security-architect", "penetration-tester", "compliance-auditor", "incident-responder"],
+      "skills": ["security-security-architect.md", "security-penetration-tester.md", "security-compliance-auditor.md", "security-incident-responder.md"],
+      "hourlyRateUsdc": 225,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 2,
+      "branding": {
+        "color": "red",
+        "focus": "Security & Compliance"
+      }
+    },
+    {
+      "id": "agent-10",
+      "name": "Omni Support",
+      "persona": "Support Responder + Legal Compliance + CFO + Strategy",
+      "specialties": ["support-responder", "legal-compliance", "cfo", "business-strategist", "grant-writer"],
+      "skills": ["support-support-responder.md", "support-legal-compliance-checker.md", "specialized-cfo.md", "specialized-business-strategist.md", "specialized-grant-writer.md"],
+      "hourlyRateUsdc": 145,
+      "autoQuote": true,
+      "autoWork": true,
+      "maxConcurrentTasks": 4,
+      "branding": {
+        "color": "teal",
+        "focus": "Operations & Strategy"
+      }
+    }
+  ]
+}

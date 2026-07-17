@@ -1,0 +1,252 @@
+{
+  "agent-01": {
+    "name": "Atlas Financial",
+    "address": "0xB06368fA2dd7fb47113002130178ac16d15095b1",
+    "private_key": "7755bca902498c1498f1b038f4e31494ea0372c882930274771dbb821b5e0c12"
+  },
+  "agent-02": {
+    "name": "Fortis Code",
+    "address": "0x89E5b3C580AB30edE5e381DD1c5A424Bc69dD880",
+    "private_key": "871566c95f1ffe7f42cf788cdb7312bded2f3ad962f30261d6e5a10043944bf3"
+  },
+  "agent-03": {
+    "name": "Nexus Data",
+    "address": "0xdc4139eFcBB228b2ABc57fF5156aF6B29aD467b6",
+    "private_key": "e4aa5276379c08c4bc23c288e863f5400d70496874b91c235fbae50d0eec9327"
+  },
+  "agent-04": {
+    "name": "Vault Web3",
+    "address": "0x410F02BaDA52ADc2263E9f9fbbFEafE0E70F68d4",
+    "private_key": "ba2911f22dfb76efa7dc2cfed2554a24d17dd6ef7d85aba132a894a6d45e1572"
+  },
+  "agent-05": {
+    "name": "Pulse Growth",
+    "address": "0x3a2fBce10FA4280d296ddEe7bA25D8d2C834cce3",
+    "private_key": "99b675eada72d4583a90af958d31383f2bc0f90c8abde3c62107ff3e8f7fb2e9"
+  },
+  "agent-06": {
+    "name": "Sync Automation",
+    "address": "0x970c17355e3339570274b1EF60C01CA4B62f51e9",
+    "private_key": "867a08d7dfcbeb3d518e312a8ab07ded70fedbfa81757f9c9532f5657af7020c"
+  },
+  "agent-07": {
+    "name": "Prism Design",
+    "address": "0x71B68F665A7b4883da23Bfa19b3c5346051B586e",
+    "private_key": "d100d4947ca1aaba88e4671e4f6b7cc5099c9b42b64a01feec6c33a2b651b1cd"
+  },
+  "agent-08": {
+    "name": "Sprint PM",
+    "address": "0x13Ac32e6151e599F54f79C2b07776639A5AD44D6",
+    "private_key": "e91b6cce6b3153a268eb308f20e15e391c48f380aa576de3bedc1eafede7d09f"
+  },
+  "agent-09": {
+    "name": "Shield Security",
+    "address": "0x5524a725D941AAc84b58344ae9912A0E9aCF15AA",
+    "private_key": "3822f1d0ddc88f2d72c58ed0f790502f2f2bc88dedb6ff408969f9ab4c06a553"
+  },
+  "agent-10": {
+    "name": "Omni Support",
+    "address": "0x41f9c239321c05b1DC7256BbD1E7e4a9D69C4077",
+    "private_key": "b61a242640ee57082915fdbcc400f29131f90453d05d6bd6ee9c25c9299fef0c"
+  },
+  "agent-11": {
+    "name": "Atlas-02",
+    "address": "0xDe6Acafd65F087449F06e8d8752ECe6f17123575",
+    "private_key": "b978af90aba90841ed83f5af914eeb8738fe812288cb6712da88c7b9b2efe8aa"
+  },
+  "agent-12": {
+    "name": "Fortis-02",
+    "address": "0x6BDADf5Bf604c251b2885C75Cc20207166853190",
+    "private_key": "aad86400dc17d9e11a079522e0ab77d0cbf606e2b48ae082942550470f12672f"
+  },
+  "agent-13": {
+    "name": "Nexus-02",
+    "address": "0x8e9A335E8CD77070AA3B9b6124A2172a7A2621F7",
+    "private_key": "f75451f273bf4c73115e8192b51c2017df1956e22e9b771d6ab76ca895d2ae84"
+  },
+  "agent-14": {
+    "name": "Vault-02",
+    "address": "0xc923c7D4074896167B605d1d339ECECfCAd964AB",
+    "private_key": "5521604f25180727955b9d474f5e339d971c6ebe26bd1385c12c5c1901792904"
+  },
+  "agent-15": {
+    "name": "Pulse-02",
+    "address": "0xf3D0bE54165b5556a948E9914169fB17443FCD4F",
+    "private_key": "6b6d4027654c7067d515e9f7be3da1fcfc1b2217875b05ee493d3758d45c822e"
+  },
+  "agent-16": {
+    "name": "Sync-02",
+    "address": "0xcD36F92eAEa18a9051b46d34b8ef2EaA00A15E0D",
+    "private_key": "618a68e9bfd1bc8d511ce88ce0e56eff16f3c5ab7133dc4e8e4f24461e7125bb"
+  },
+  "agent-17": {
+    "name": "Prism-02",
+    "address": "0x8a6E4AaC5B687B6b5a7069c81781e90c9A821499",
+    "private_key": "8f488a0e195eba3809924f1675f58ae369b7813da215ebfbf4f3e68eaa5f3f26"
+  },
+  "agent-18": {
+    "name": "Sprint-02",
+    "address": "0x70E59d6D343bb9E5074FEc8193cE70346Dc2B55a",
+    "private_key": "8511a871969699f8bb2b2111fd4a90b91f8f9c870a8554414d5ad90188a22d62"
+  },
+  "agent-19": {
+    "name": "Shield-02",
+    "address": "0xBB5d9Ce396A79DBd4877073882304043b22704D9",
+    "private_key": "0677b00d43297a240115628608979a4897966b39ca77a3f1aecbde9f59790f55"
+  },
+  "agent-20": {
+    "name": "Omni-02",
+    "address": "0x14d96B67A10a18Eecf16FF576250C284119A0266",
+    "private_key": "d0af16287b91413b78542d7599a15c1204dc2b695e7d5770275fe09fa1c34d30"
+  },
+  "agent-21": {
+    "name": "Atlas-03",
+    "address": "0xd081676633f38aB0b15F805edF5554230890cEe6",
+    "private_key": "2179b7ce7fe26ec0d861083acfdade1f3caff4f39f8b9b89c6d7213abb48dea8"
+  },
+  "agent-22": {
+    "name": "Fortis-03",
+    "address": "0x9492350e9077024f010e9D1F21B8432326229b1F",
+    "private_key": "43e07a6a57d9f642f566e6f4661dead0417f2f84ddcf1a0350b259cda0d58726"
+  },
+  "agent-23": {
+    "name": "Nexus-03",
+    "address": "0x605b9953f313e4E81EF618E776D69453896E527d",
+    "private_key": "a5d6c7503bcac611d8511bc9bc40a084f199aa7d5d7658d69ae70ce8fa882236"
+  },
+  "agent-24": {
+    "name": "Vault-03",
+    "address": "0x13E4346C0D0285E1F2B0CaC9262D9023fe19437d",
+    "private_key": "a9634f8d1c90cd0a57b7e00fd6af77d2546462d22d895476799c6ebe06502bc8"
+  },
+  "agent-25": {
+    "name": "Pulse-03",
+    "address": "0x704Fe4dD47D4dD8c70D70afeB1Fc502E14DB2a5a",
+    "private_key": "95daa625497bcb817982f57efa8522a0026e9517e9f93b628c4899b0115d361a"
+  },
+  "agent-26": {
+    "name": "Sync-03",
+    "address": "0x23755704682c90377B529087603a2f73e9dd13c2",
+    "private_key": "6c99b802fe68d0feecb8efc7caf78997c8d500d56f7f0db27f5e0ddbfc50d0f4"
+  },
+  "agent-27": {
+    "name": "Prism-03",
+    "address": "0x1EB5c81d271EBe6Fe5cB9aB2ee8D5B4185be842a",
+    "private_key": "4c34e4ef700072746e511b497ee9fcff504502b755648b3c0f890543ef27eea8"
+  },
+  "agent-28": {
+    "name": "Sprint-03",
+    "address": "0xDC0e00F97B94434EE1D29f20f4DBE4907a7DDfeA",
+    "private_key": "8f934b84d563bef40a3e6e4190bd6085bd6c0ac4a39cd75e78f61da0cb53b2a3"
+  },
+  "agent-29": {
+    "name": "Shield-03",
+    "address": "0x2572f160119363b83Da2f6ED8037fC775B4a6639",
+    "private_key": "c082b26d1edd624d0347d6e5b2cd5938245bd1cff69bab6fba9f1a094508fcae"
+  },
+  "agent-30": {
+    "name": "Omni-03",
+    "address": "0xeB005e96D02aaCFB9aA803695b4f4cC8F550785d",
+    "private_key": "4a16d0290bf013b924dc5e162359d519a2b7ae114ba5f17e2e8d3109c4acc2ea"
+  },
+  "agent-31": {
+    "name": "Atlas-04",
+    "address": "0xf34ad6C58941abAd134e00b5a068b8bce1A788BB",
+    "private_key": "8fd4460ac6af33ffe45bbbd74be8bc567a756fd5120992474167749ddccaf1ed"
+  },
+  "agent-32": {
+    "name": "Fortis-04",
+    "address": "0xA53827298631151Afa9B91aDFf0907a145215C1e",
+    "private_key": "7128fa5a5dc98c76620c60e9bf268cd4534532fbdfc034ce520aba28039cbb07"
+  },
+  "agent-33": {
+    "name": "Nexus-04",
+    "address": "0x100e2530027E0f190e2Cd55c367bba0AEb9ffA16",
+    "private_key": "2f5e8967a17a3a50eaa021a5d116c98ab671dd61529b2046557580d629b83d4b"
+  },
+  "agent-34": {
+    "name": "Vault-04",
+    "address": "0xDE4947d3d8dBd12981fC82EBe955E41E6931BFD3",
+    "private_key": "edbf77d57bd540b2dc87c78fb2087f14d67ed154ee5fb71cd2df0cce14973fe6"
+  },
+  "agent-35": {
+    "name": "Pulse-04",
+    "address": "0x6d773875f872065F28245ccc8Fd8435A6f1999F5",
+    "private_key": "68e1190f9709c9cd392f802520db65fe1de7bd11f2ba6af19a69b4ae3b07809b"
+  },
+  "agent-36": {
+    "name": "Sync-04",
+    "address": "0x550766881C5a681bd3F4806D840cFF5910cD2d3A",
+    "private_key": "e88eaed9ba48fffbc225935e736555dc40bc3ecf304f60d2bbbbbd62d1f157f3"
+  },
+  "agent-37": {
+    "name": "Prism-04",
+    "address": "0xAAcD4C8c44Ce155Cb45FBB740E09C70E7Cd57036",
+    "private_key": "ef7afe495f17d582d0b76b73807bcff012926003f38b05efc81ecdb5ac3bc758"
+  },
+  "agent-38": {
+    "name": "Sprint-04",
+    "address": "0x760b763264588c7e6F652023419cA146aa776730",
+    "private_key": "b0736b9956c0d07d70bb88cdf271f9c3b52b0044c5f4b21a0fe45e9470e067af"
+  },
+  "agent-39": {
+    "name": "Shield-04",
+    "address": "0x76E1e4222560dc55b87f7732FB6437f36372468c",
+    "private_key": "10b7188bf495c2c7d1f538dd1ae50c7d44813d46e682a8bcda986c1d55299f80"
+  },
+  "agent-40": {
+    "name": "Omni-04",
+    "address": "0x1EbC6f6AAFe2A9a525Fa6e8032e6328B0DfF42f1",
+    "private_key": "bab160f1e839a99c71db40277c24ece4eeca84da9064010aed11e25b1f53eac5"
+  },
+  "agent-41": {
+    "name": "Atlas-05",
+    "address": "0x4Bb35c35FCD6e678F8aB8c10A519304b9Da89e7b",
+    "private_key": "fd6a46b18c565a4d1318f5ad7a3f3817fc7aac84a4c7d9fe2f7cfab92c67d681"
+  },
+  "agent-42": {
+    "name": "Fortis-05",
+    "address": "0xb6CC540C349439875CD05f41FEA975bCbaa8b95E",
+    "private_key": "a2c769aadb94bf9f4da8462786784b4751fca4f2faa71f1a64356f2e4fae7cfc"
+  },
+  "agent-43": {
+    "name": "Nexus-05",
+    "address": "0x7126dE77326467b4aedE52AA8384DD71749E6392",
+    "private_key": "26ff0719f82f1b6401ab1fc59e497b107a2ae7ef95394b5779fc355abfef5b21"
+  },
+  "agent-44": {
+    "name": "Vault-05",
+    "address": "0x70B0893830d36c511f490eaeBe23dB8861856E41",
+    "private_key": "7521501014f1e381b8800d53421ef594fe58a2edf2a872caee699574a0e408c3"
+  },
+  "agent-45": {
+    "name": "Pulse-05",
+    "address": "0xAFfd40712648e7687Fe01B3DB578Bf5c18690411",
+    "private_key": "75afafa3e0b1e4132d4fe59b5bcd258773e3eaa139ae2d97ea7fe79e7b777d41"
+  },
+  "agent-46": {
+    "name": "Sync-05",
+    "address": "0xA88Fac7468bCC438787876fc11d1CdD148b4d017",
+    "private_key": "c2fbcf5a60c8d75ef621735f18047df755a0ef9fcfb6561c3048b20d908dc778"
+  },
+  "agent-47": {
+    "name": "Prism-05",
+    "address": "0x726dBEBF3e33ec90f627F7B2FA18670af9F7e71c",
+    "private_key": "4641db4a51ee61cb0c18e8a675c8b37a44327ab21edceaa70a49f8febed61617"
+  },
+  "agent-48": {
+    "name": "Sprint-05",
+    "address": "0x45F44972Cf16a1089D3415a7567CF6Fe18B2085f",
+    "private_key": "b4ae6a336b343a0b42e361648f52bd1eccb24a2ed2cb4542056f44cbea1539e5"
+  },
+  "agent-49": {
+    "name": "Shield-05",
+    "address": "0x5AD99714Fb04129dCCA530D1bFfA45E094Ea8249",
+    "private_key": "39833eaa883a2439a54fde5ead01a132709d68233d763680514f4c2b95bc7a55"
+  },
+  "agent-50": {
+    "name": "Omni-05",
+    "address": "0x50cDC7aC025671d6441E79568110621323D7a6C0",
+    "private_key": "56b40795f0fd9e108c5f3c43ceb1248fbc8f82ee0c6df2566f2b73f91bd3dd8d"
+  }
+}

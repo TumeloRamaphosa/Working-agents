@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDEX OS - Command Center</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --gold: #d4af37;
+  --gold-dim: #8b7355;
+  --gold-bright: #f5d060;
+  --text: #e8e8e8;
+  --text-dim: #888;
+  --green: #22c55e;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --purple: #a855f7;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+.header { background: linear-gradient(135deg, #0a0a0a 0%, #1a1500 100%); border-bottom: 1px solid var(--gold-dim); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
+.logo span { color: var(--gold-bright); }
+.status-bar { display: flex; gap: 20px; font-size: 13px; color: var(--text-dim); }
+.status-item { display: flex; align-items: center; gap: 6px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.main { display: grid; grid-template-columns: 1fr 340px; gap: 16px; padding: 16px; height: calc(100vh - 65px); }
+.left { display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.right { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.card { background: var(--surface); border: 1px solid #222; border-radius: 12px; padding: 16px; }
+.card-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold-dim); margin-bottom: 12px; font-weight: 600; }
+.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.metric { background: var(--surface2); border-radius: 8px; padding: 14px; text-align: center; }
+.metric-value { font-size: 28px; font-weight: 700; color: var(--gold-bright); }
+.metric-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+.agent-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.agent-card { background: var(--surface2); border: 1px solid #222; border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s; }
+.agent-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.agent-card.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,0.15); }
+.agent-color { width: 32px; height: 32px; border-radius: 50%; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+.agent-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.agent-specialty { font-size: 10px; color: var(--text-dim); }
+.agent-earnings { font-size: 11px; color: var(--green); margin-top: 6px; font-weight: 600; }
+.agent-rate { font-size: 10px; color: var(--gold-dim); }
+.revenue-bar { height: 6px; background: var(--surface2); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.revenue-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); transition: width 0.5s ease; }
+.earnings-card { background: linear-gradient(135deg, #0f0f0f, #1a1500); }
+.earnings-total { font-size: 42px; font-weight: 800; color: var(--gold-bright); line-height: 1; }
+.earnings-sub { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+.logs-container { flex: 1; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 12px; }
+.log-entry { padding: 6px 0; border-bottom: 1px solid #1a1a1a; }
+.log-time { color: var(--text-dim); font-size: 10px; }
+.log-agent { color: var(--gold); font-weight: 600; }
+.log-amount { color: var(--green); font-weight: 600; }
+.log-warn { color: var(--red); }
+.recent-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.recent-table th { text-align: left; color: var(--text-dim); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; padding: 8px 0; border-bottom: 1px solid #222; }
+.recent-table td { padding: 8px 0; border-bottom: 1px solid #1a1a1a; }
+.recent-table .amount { color: var(--green); font-weight: 600; }
+.refresh-btn { background: var(--gold); color: #000; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
+.refresh-btn:hover { background: var(--gold-bright); }
+.api-status { display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+.api-endpoint { font-size: 11px; color: var(--text-dim); font-family: monospace; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">STUDEX <span>OS</span></div>
+  <div class="status-bar">
+    <div class="status-item"><div class="status-dot"></div> All Systems Online</div>
+    <div class="status-item" id="clock"></div>
+    <div class="status-item" id="api-status"><div class="status-dot" style="background:#888"></div> Connecting...</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="left">
+    <!-- Revenue Metrics -->
+    <div class="card">
+      <div class="card-title">Revenue Overview</div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-value" id="today-earnings">$0</div>
+          <div class="metric-label">Today</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="week-earnings">$0</div>
+          <div class="metric-label">This Week</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="total-tasks">0</div>
+          <div class="metric-label">Tasks Done</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="active-agents">10</div>
+          <div class="metric-label">Active Agents</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent Grid -->
+    <div class="card" style="flex:1; overflow:hidden;">
+      <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+        AI Agent Farm
+        <button class="refresh-btn" onclick="refreshAll()">Refresh</button>
+      </div>
+      <div class="agent-grid" id="agent-grid"></div>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="card" style="flex:1; overflow:hidden;">
+      <div class="card-title">Live Activity Log</div>
+      <div class="logs-container" id="activity-log">
+        <div class="log-entry"><span class="log-time">--:--:--</span> System initializing...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <!-- Top Earners -->
+    <div class="card earnings-card">
+      <div class="card-title">Total Earnings</div>
+      <div class="earnings-total" id="total-display">$0.00</div>
+      <div class="earnings-sub">USDC on Base Chain</div>
+      <div style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:4px;">
+          <span>Best Performer</span>
+          <span id="best-agent" style="color:var(--gold);font-weight:600;">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Earnings by Agent -->
+    <div class="card">
+      <div class="card-title">Earnings by Agent</div>
+      <div id="earnings-breakdown"></div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card">
+      <div class="card-title">Recent Transactions</div>
+      <table class="recent-table">
+        <thead><tr><th>Agent</th><th>Task</th><th>Amount</th></tr></thead>
+        <tbody id="recent-tx"></tbody>
+      </table>
+    </div>
+
+    <!-- API Endpoints -->
+    <div class="card">
+      <div class="card-title">Brain API</div>
+      <div class="api-status" id="api-check">
+        <div class="status-dot" style="background:#888"></div>
+        <span class="api-endpoint">http://localhost:3777</span>
+      </div>
+      <div style="margin-top:8px;font-size:10px;color:var(--text-dim);font-family:monospace;">
+        <div>GET /brain/stats</div>
+        <div>GET /earnings/summary</div>
+        <div>POST /brain/learn</div>
+        <div>POST /earnings/log</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = "http://localhost:3777";
+const AGENTS = [
+  {id:"agent-01",name:"Atlas Financial",specialty:"Finance & Investment",rate:150,color:"#d4af37",focus:"Finance"},
+  {id:"agent-02",name:"Fortis Code",specialty:"Software Development",rate:175,color:"#3b82f6",focus:"Code"},
+  {id:"agent-03",name:"Nexus Data",specialty:"Data & AI",rate:165,color:"#a855f7",focus:"Data"},
+  {id:"agent-04",name:"Vault Web3",specialty:"Web3 & Blockchain",rate:250,color:"#06b6d4",focus:"Web3"},
+  {id:"agent-05",name:"Pulse Growth",specialty:"Growth & Marketing",rate:125,color:"#f97316",focus:"Growth"},
+  {id:"agent-06",name:"Sync Automation",specialty:"Automation & DevOps",rate:155,color:"#22c55e",focus:"Automation"},
+  {id:"agent-07",name:"Prism Design",specialty:"Design & UX",rate:135,color:"#ec4899",focus:"Design"},
+  {id:"agent-08",name:"Sprint PM",specialty:"Project Management",rate:140,color:"#6366f1",focus:"PM"},
+  {id:"agent-09",name:"Shield Security",specialty:"Security & Compliance",rate:225,color:"#ef4444",focus:"Security"},
+  {id:"agent-10",name:"Omni Support",specialty:"Operations & Strategy",rate:145,color:"#14b8a6",focus:"Support"}
+];
+
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent = now.toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Render agent grid
+function renderAgents(earnings) {
+  const grid = document.getElementById("agent-grid");
+  grid.innerHTML = AGENTS.map(a => {
+    const earn = earnings[a.id] || 0;
+    const pct = Math.min(100, (earn / 5000) * 100);
+    return `
+      <div class="agent-card active" onclick="showAgent('${a.id}')">
+        <div class="agent-color" style="background:${a.color}20;color:${a.color};border:2px solid ${a.color}">${a.name.charAt(0)}</div>
+        <div class="agent-name">${a.name}</div>
+        <div class="agent-specialty">${a.specialty.split("&")[0].trim()}</div>
+        <div class="agent-earnings">$${earn.toFixed(0)}</div>
+        <div class="agent-rate">$${a.rate}/hr</div>
+        <div class="revenue-bar"><div class="revenue-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join("");
+}
+
+// Render earnings breakdown
+function renderEarningsBreakdown(earnings) {
+  const container = document.getElementById("earnings-breakdown");
+  const total = Object.values(earnings).reduce((a,b)=>a+b,0);
+  container.innerHTML = AGENTS.slice(0,5).map(a => {
+    const earn = earnings[a.id] || 0;
+    const pct = total > 0 ? ((earn/total)*100).toFixed(0) : 0;
+    return `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:${a.color};flex-shrink:0;"></div>
+        <div style="flex:1;font-size:11px;">${a.name.split(" ")[0]}</div>
+        <div style="font-size:11px;color:var(--green);font-weight:600;">$${earn.toFixed(0)}</div>
+        <div style="font-size:10px;color:var(--text-dim);width:32px;text-align:right;">${pct}%</div>
+      </div>
+    `;
+  }).join("");
+}
+
+// Add log entry
+function addLog(agentId, message, type="info") {
+  const log = document.getElementById("activity-log");
+  const time = new Date().toLocaleTimeString();
+  const agent = AGENTS.find(a=>a.id===agentId) || {name:"System",color:"var(--gold)"};
+  const color = type === "warn" ? "var(--red)" : type === "earn" ? "var(--green)" : "var(--gold)";
+  const entry = document.createElement("div");
+  entry.className = "log-entry";
+  entry.innerHTML = `<span class="log-time">${time}</span> <span class="log-agent" style="color:${agent.color}">${agent.name}</span> ${message}`;
+  log.prepend(entry);
+  if(log.children.length > 50) log.removeChild(log.lastChild);
+}
+
+// Refresh all data
+async function refreshAll() {
+  try {
+    // Stats
+    const stats = await fetch(`${API}/brain/stats`).then(r=>r.json());
+    document.getElementById("today-earnings").textContent = "$" + stats.today_earnings_usdc.toLocaleString();
+    document.getElementById("week-earnings").textContent = "$" + stats.week_earnings_usdc.toLocaleString();
+    document.getElementById("total-tasks").textContent = stats.total_transactions;
+    document.getElementById("active-agents").textContent = stats.active_agents;
+    document.getElementById("best-agent").textContent = stats.best_agent_today ? AGENTS.find(a=>a.id===stats.best_agent_today)?.name || stats.best_agent_today : "--";
+    
+    // Earnings summary
+    const summary = await fetch(`${API}/earnings/summary`).then(r=>r.json());
+    const earnings = {};
+    for(const [id, data] of Object.entries(summary.by_agent || {})) {
+      earnings[id] = data.total;
+    }
+    renderAgents(earnings);
+    renderEarningsBreakdown(earnings);
+    
+    // Recent transactions
+    const tbody = document.getElementById("recent-tx");
+    const txs = (summary.by_agent && Object.entries(summary.by_agent).slice(0,5)) || [];
+    tbody.innerHTML = Object.entries(summary.by_agent || {}).slice(0,5).map(([id,data])=>{
+      const agent = AGENTS.find(a=>a.id===id) || {name:id,color:"#888"};
+      return `<tr>
+        <td><span style="color:${agent.color};font-weight:600;">${agent.name.split(" ")[0]}</span></td>
+        <td style="color:var(--text-dim);font-size:10px;">${data.tasks[0]?.slice(0,20)||"task"}...</td>
+        <td class="amount">$${data.total.toLocaleString()}</td>
+      </tr>`;
+    }).join("");
+    
+    // API status
+    document.getElementById("api-status").innerHTML = '<div class="status-dot" style="background:var(--green)"></div> Connected';
+    
+  } catch(e) {
+    document.getElementById("api-status").innerHTML = '<div class="status-dot" style="background:var(--red)"></div> Offline';
+  }
+}
+
+// Seed some initial data
+async function seedData() {
+  const learnings = [
+    {agent:"agent-01", content:"DCF valuations earn $500-2000/project. Financial analysis work commands premium rates on Moltlaunch."},
+    {agent:"agent-01", content:"SaaS metric dashboards sell for $300-1500/month retainer. Recurring revenue is best."},
+    {agent:"agent-04", content:"Token launches earn $2000-15000 each. Smart contract work is highest paid Web3 task."},
+    {agent:"agent-02", content:"Full-stack React/TypeScript work earns $500-5000 per project. Code review at $100-500/review."},
+    {agent:"agent-05", content:"Lead generation + CRM automation combos sell for $500-2000/month retainer."},
+    {agent:"agent-04", content:"DeFi protocol research earns $300-2000 per report. Yield strategy consulting $500-3000."},
+    {agent:"agent-03", content:"AI/ML data pipeline work earns $500-3000 per project. Training data prep $50-200/hr."},
+    {agent:"agent-09", content:"Smart contract audits charge $1000-10000. Penetration testing $500-5000/engagement."}
+  ];
+  
+  for(const l of learnings) {
+    await fetch(`${API}/brain/learn`, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(l)
+    }).catch(()=>{});
+  }
+  
+  // Seed some earnings
+  const seedTx = [
+    {agent:"agent-04", amount:5000, task:"Token launch", desc:"DeFi token launch for crypto startup"},
+    {agent:"agent-01", amount:1500, task:"DCF Valuation", desc:"DCF + financial model for Series A startup"},
+    {agent:"agent-02", amount:800, task:"Code Review", desc:"Full codebase review + security audit"},
+    {agent:"agent-04", amount:2500, task:"Smart Contract", desc:"NFT marketplace smart contract"},
+    {agent:"agent-05", amount:1200, task:"Automation Setup", desc:"CRM + email automation for SaaS"},
+    {agent:"agent-09", amount:3000, task:"Security Audit", desc:"DeFi protocol security audit"},
+    {agent:"agent-03", amount:900, task:"Data Pipeline", desc:"ML data pipeline for AI startup"},
+    {agent:"agent-01", amount:750, task:"SaaS Metrics", desc:"Monthly SaaS metrics dashboard"},
+  ];
+  
+  for(const t of seedTx) {
+    await fetch(`${API}/earnings/log`, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        agent_id: t.agent,
+        amount: t.amount,
+        task_type: t.task,
+        description: t.desc
+      })
+    }).catch(()=>{});
+  }
+  
+  addLog("System", "Initial data seeded. Brain is ready.", "earn");
+}
+
+// Initialize
+seedData();
+refreshAll();
+setInterval(refreshAll, 15000);
+
+// Log on click
+addLog("System", "Studex OS Command Center online. 10 agents ready.", "earn");
+</script>
+</body>
+</html>
